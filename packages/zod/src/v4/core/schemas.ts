@@ -3849,12 +3849,11 @@ export const $ZodLiteral: core.$constructor<$ZodLiteral> = /*@__PURE__*/ core.$c
 //////////////////////////////////////////
 
 // provide a fallback in case the File interface isn't provided in the environment
-type _File = typeof globalThis extends { File: infer F extends new (...args: any[]) => any } ? InstanceType<F> : {};
+type _File = typeof globalThis extends { File: infer F extends new (...args: any[]) => any }
+  ? InstanceType<F>
+  : { readonly type: string; readonly size: number };
 /** Do not reference this directly. */
-export interface File extends _File {
-  readonly type: string;
-  readonly size: number;
-}
+export interface File extends _File {}
 
 export interface $ZodFileDef extends $ZodTypeDef {
   type: "file";
