@@ -15,7 +15,7 @@
   "scripts": {
     "test:all": "nub run test:source && nub run test:built",
     "test:source": "nub exec --node tsc --project fixtures/drizzle-zod/tsconfig.json 2>&1 | (! grep -q 'excessively deep') && nub exec --node tsc --project fixtures/ai-sdk/tsconfig.json",
-    "test:built": "nub exec --node tsc --project fixtures/internal-types/tsconfig.bundler.json && nub exec --node tsc --project fixtures/internal-types/tsconfig.nodenext.json && nub exec --node tsc --project fixtures/internal-types/tsconfig.node16-cjs.json && nub exec --node tsc --project fixtures/global-file/tsconfig.narrow-file.json && nub exec --node tsc --project fixtures/global-file/tsconfig.no-file.json"
+    "test:built": "nub exec --node tsc --project fixtures/internal-types/tsconfig.bundler.json && nub exec --node tsc --project fixtures/internal-types/tsconfig.nodenext.json && nub exec --node tsc --project fixtures/internal-types/tsconfig.node16-cjs.json && nub exec --node tsc --project fixtures/global-file/tsconfig.narrow-file.json && nub exec --node tsc --project fixtures/global-file/tsconfig.no-file.json && nub fixtures/global-error/setup.ts && nub exec --node tsc --project fixtures/global-error/tsconfig.json"
   },
   "dependencies": {
     "zod": "workspace:*",

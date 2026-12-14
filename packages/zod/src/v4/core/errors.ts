@@ -227,8 +227,6 @@ export interface $ZodError<T = unknown> extends Error {
     output: T;
     def: $ZodIssue[];
   };
-  stack?: string;
-  name: string;
 }
 
 /* Computing the message eagerly is expensive (pretty-printed JSON of all
